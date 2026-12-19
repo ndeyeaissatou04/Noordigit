@@ -565,7 +565,7 @@ const PACKAGES = {
   },
   signature: {
     name: "Signature",
-    price: 0,
+    price: 10000,
     gallery: 6,
     music: true,
     features: [
@@ -578,7 +578,7 @@ const PACKAGES = {
   },
   prestige: {
     name: "Prestige",
-    price: 0,
+    price: 15000,
     gallery: 12,
     music: true,
     features: [
@@ -811,7 +811,7 @@ function renderPlans() {
 
     const price = plan.price > 0
       ? plan.price.toLocaleString("fr-FR") + " FCFA"
-      : "10000 FCFA";
+      : "Tarif à définir";
 
     card.innerHTML = `
       <div class="tag">${id === "signature" ? "Le plus choisi" : "Noor'Digit"}</div>
