@@ -811,7 +811,7 @@ function renderPlans() {
 
     const price = plan.price > 0
       ? plan.price.toLocaleString("fr-FR") + " FCFA"
-      : "Tarif à définir";
+      : "10000 FCFA";
 
     card.innerHTML = `
       <div class="tag">${id === "signature" ? "Le plus choisi" : "Noor'Digit"}</div>
@@ -836,7 +836,7 @@ function choosePlan(id) {
     "Forfait sélectionné : " + PACKAGES[id].name + " — " +
     (PACKAGES[id].price > 0
       ? PACKAGES[id].price.toLocaleString("fr-FR") + " FCFA"
-      : "tarif à définir");
+      : "15000 FCFA");
   applyPlanOptions();
   showPage("create");
 }
