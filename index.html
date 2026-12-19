@@ -394,7 +394,7 @@
 
               <div id="musicBlock">
                 <label for="music">Musique de l'invitation (facultatif)</label>
-                <input id="music" type="file" accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/wav,video/mp4">
+                <input id="music" type="file" accept="audio/mpeg,audio/mp3,audio/mp4,audio/mov,audio/x-m4a,audio/wav,video/mp4">
                 <p class="hint">MP3 ou M4A, 8 Mo maximum. Elle démarre quand l'invité touche « Ouvrir ». Utilisez une musique dont vous avez les droits.</p>
               </div>
 
@@ -1016,7 +1016,7 @@ async function uploadGallery(slug, max) {
 async function uploadMusic(slug) {
   const f = $("music").files[0];
   if (!f) return null;
-  if (f.size > 8 * 1024 * 1024) throw new Error("La musique ne doit pas dépasser 8 Mo.");
+  if (f.size > 30 * 1024 * 1024) throw new Error("La musique ne doit pas dépasser 8 Mo.");
   return uploadFile(f, "orders/" + slug + "/music." + safeExt(f, "mp3"));
 }
 
