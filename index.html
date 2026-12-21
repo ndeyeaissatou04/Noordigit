@@ -1440,9 +1440,20 @@ document.addEventListener("keydown", e => {
    COMMANDE ET ENREGISTREMENT SUPABASE
 ===================================================== */
 
-function makeSlug() {
-  return "nd-" + Date.now().toString(36) + "-" +
-    Math.random().toString(36).slice(2,8);
+function makeSlug(names) {
+  const nameText = typeof names === "string"
+    ? names
+    : Object.values(names || {}).join("-");
+
+  const cleanNames = nameText
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  return (cleanNames || "invitation") + "-" +
+    Math.random().toString(36).slice(2, 6);
 }
 
 function makeReference() {
@@ -1559,7 +1570,7 @@ $("invitationForm").addEventListener("submit", async event => {
     return;
   }
 
-  const slug = makeSlug();
+  const slug = makeSlug(names);
   const orderRef = makeReference();
   const submitButton = event.submitter;
 
